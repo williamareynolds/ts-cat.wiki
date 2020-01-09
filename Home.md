@@ -43,4 +43,4 @@ order. The concepts are meant to be atomic and everything you need to know to di
 3.  Common Categories (wip)
 4.  Common Data Structures (wip)
 
-[getting-started-index]: /getting-started/Getting-Started:-Index
+[getting-started-index]: ./getting-started/Getting-Started:-Index
