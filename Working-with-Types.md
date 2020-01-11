@@ -7,8 +7,8 @@ This article covers:
      -  [On Cardinality](#on-cardinality)  
      -  [Further Examples](#further-examples)
  -  [Type Notation](#type-notation)
- -  [Basic Examples]
- -  [When to Write a New Type]
+     -  [Examples](#examples)
+ -  [When to Write a New Type](#when-to-write-a-new-type)
  
 ## What a Type Is
 
@@ -70,6 +70,93 @@ explanation, just open an issue.
 
 Small note: All types and type variables are capitalized in this notation.
 
-WIP
+### Examples
+
+#### toUpper
+
+Typescript:
+
+```typescript
+declare function toString(s: string): string
+```
+
+Type notation:
+
+```
+toString :: String -> String
+```
+
+Note that type notation elides argument names.
+
+#### Record.values
+
+```typescript
+declare class Record<K, T> {
+ static values<K, T>(r: Record<K, T>): Array<T>
+}
+```
+
+Type notation:
+
+```
+Record.values :: Record k t -> Array t
+```
+
+Information about class implementations aren't necessary. Generics aren't wrapped with extraneous symbols.
+
+#### map
+
+Typescript: 
+
+```typescript
+declare function map<A, B>(f: (a: A) => B): (fa: Functor1<A>) => Functor1<B>
+```
+
+Type notation:
+
+```
+map :: Functor f => (a -> b) -> f a -> f b
+```
+
+Generics don't need to be declared initially in type notation. The Functor constraint can be expressed briefly, as "f is
+any instance of Functor". Currying is implied through multiple "returns". Also note that Functor1 (a real interface)
+needs to be declared in Typescript, whereas type notation allows us to specify a functor of arbitrary arity. 
+`Functor f` could represent `Maybe a` or `Either b a` but Functor1 can only refer to `Maybe a` while Functor2 would be
+necessary to refer to `Either b a`.
+
+#### map as a prototype method
+
+Typescript: 
+
+```typescript
+declare interface Maybe<A> {
+  map<B>(f: (a: A) => B): Maybe<B>
+}
+```
+
+Type notation:
+
+```
+map :: Maybe a ~> (a -> b) -> Maybe b
+```
+
+The `~>` indicates a prototype function in the context of typescript.
+
+## When to Write a New Type
+
+Or more likely, when to write new instances of categories like Functor or Alternative for some type you have. This is
+a tricky question to answer and depends so much on your use case that it's hard to know. In general, avoid it. Writing
+instances of categories interfaces for your own types is time consuming, and you may actually get the same benefit from
+wrapping your data with generic instances like Maybe. That being said, playing around is a great way to learn, so go
+ahead and try it out. 
+
+Remember that these common instances of categories are used to encapsulate some kind of common problem within the
+type itself. `Maybe` encapsulates the handling of undefined or null, but you can try to make an enhanced `Maybe` 
+that also becomes `Nothing` when given an empty string or object. See how that works out. `Either` encapsulates the
+provision of a default value. `IO` encapsulates some input or output operation, also allowing it to be deferred until
+a convenient time.
+
+The generic instances are all about encapsulating specific logic, and the categories themselves allow all of the
+instances to have a common interface with intuitive functionality. 
 
 [fantasy-land-type-sig]: https://github.com/fantasyland/fantasy-land#type-signature-notation
