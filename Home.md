@@ -7,7 +7,7 @@ you? They can!
 
 This library aims to provide three things:
 
-1.  A well-documented introduction to practical development using the _practical_ concepts of category theory.
+1.  A well-documented introduction to development using the _practical_ concepts of category theory.
 
 2.  A set of data structures which can help eliminate boilerplate logic and enhance readability.
 
